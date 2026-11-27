@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дневник настроения — Календарь и итоги</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="calendar">
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <span class="badge">Трекер эмоций</span>
+        <h1>Календарь и итоги</h1>
+      </div>
+
+      <nav class="page-nav" aria-label="Навигация по разделам">
+        <a href="index.html" class="nav-link">Запись дня</a>
+        <a href="calendar.html" class="nav-link active">Календарь и итоги</a>
+        <a href="entries.html" class="nav-link">Записи и фильтр</a>
+      </nav>
+    </header>
+
+    <main class="single-column">
+      <div class="month-bar">
+        <span class="month-bar-label">Выбранный месяц:</span>
+        <div class="month-switcher" aria-label="Выбор месяца">
+          <button type="button" class="icon-btn" id="prevMonthBtn" title="Предыдущий месяц">‹</button>
+          <span class="current-month" id="currentMonthLabel">Ноябрь 2026</span>
+          <button type="button" class="icon-btn" id="nextMonthBtn" title="Следующий месяц">›</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card stat-lavender">
+          <span class="stat-label">Заполнено дней</span>
+          <strong class="stat-value" id="filledDaysCount">0</strong>
+          <span class="stat-sub">за выбранный месяц</span>
+        </div>
+
+        <div class="stat-card stat-mint">
+          <span class="stat-label">Среднее настроение</span>
+          <strong class="stat-value" id="averageMoodValue">Нет данных</strong>
+          <span class="stat-sub">по шкале от 1 до 5</span>
+        </div>
+      </div>
+
+      <section class="card calendar-card">
+        <div class="card-header">
+          <h2>Календарь настроения</h2>
+          <div class="legend" aria-label="Обозначение цветов">
+            <span class="legend-item"><i class="dot mood-1"></i>1</span>
+            <span class="legend-item"><i class="dot mood-2"></i>2</span>
+            <span class="legend-item"><i class="dot mood-3"></i>3</span>
+            <span class="legend-item"><i class="dot mood-4"></i>4</span>
+            <span class="legend-item"><i class="dot mood-5"></i>5</span>
+          </div>
+        </div>
+
+        <div class="weekdays">
+          <span>Пн</span>
+          <span>Вт</span>
+          <span>Ср</span>
+          <span>Чт</span>
+          <span>Пт</span>
+          <span>Сб</span>
+          <span>Вс</span>
+        </div>
+
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

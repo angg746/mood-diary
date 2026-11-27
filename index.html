@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дневник настроения — Запись дня</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="entry">
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <span class="badge">Трекер эмоций</span>
+        <h1>Дневник настроения</h1>
+      </div>
+
+      <nav class="page-nav" aria-label="Навигация по разделам">
+        <a href="index.html" class="nav-link active">Запись дня</a>
+        <a href="calendar.html" class="nav-link">Календарь и итоги</a>
+        <a href="entries.html" class="nav-link">Записи и фильтр</a>
+      </nav>
+    </header>
+
+    <main class="single-column">
+      <section class="card form-card">
+        <div class="card-header">
+          <h2 id="formTitle">Как ты сегодня?</h2>
+          <span class="date-pill" id="selectedDateLabel">Сегодня</span>
+        </div>
+
+        <form id="moodForm" novalidate>
+          <div class="field-group">
+            <label for="entryDate">Дата записи</label>
+            <input type="date" id="entryDate" name="entryDate" required />
+            <p class="hint-text" id="overwriteNotice" hidden>
+              За этот день уже есть запись — при сохранении она обновится.
+            </p>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Оценка настроения (1–5)</span>
+            <div class="mood-picker" id="moodPicker" role="radiogroup" aria-label="Шкала настроения от 1 до 5">
+              <button type="button" class="mood-btn mood-1" data-mood="1" aria-pressed="false">
+                <svg viewBox="0 0 64 64" class="mood-face" aria-hidden="true">
+                  <path d="M32 6 L56 22 L47 54 L17 54 L8 22 Z" fill="#FF8A8A" />
+                  <circle cx="24" cy="30" r="3" fill="#2A2438" />
+                  <circle cx="40" cy="30" r="3" fill="#2A2438" />
+                  <path d="M20 24 L27 27 M44 24 L37 27" stroke="#2A2438" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M24 43 Q32 36 40 43" fill="none" stroke="#2A2438" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+                <span class="mood-num">1</span>
+                <span class="mood-name">Ужасно</span>
+              </button>
+
+              <button type="button" class="mood-btn mood-2" data-mood="2" aria-pressed="false">
+                <svg viewBox="0 0 64 64" class="mood-face" aria-hidden="true">
+                  <rect x="10" y="10" width="44" height="44" rx="16" fill="#A5C8FF" />
+                  <circle cx="24" cy="30" r="3" fill="#2A2438" />
+                  <circle cx="40" cy="30" r="3" fill="#2A2438" />
+                  <path d="M24 42 Q32 37 40 42" fill="none" stroke="#2A2438" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+                <span class="mood-num">2</span>
+                <span class="mood-name">Плохо</span>
+              </button>
+
+              <button type="button" class="mood-btn mood-3" data-mood="3" aria-pressed="false">
+                <svg viewBox="0 0 64 64" class="mood-face" aria-hidden="true">
+                  <circle cx="32" cy="32" r="24" fill="#FFE082" />
+                  <circle cx="24" cy="30" r="3" fill="#2A2438" />
+                  <circle cx="40" cy="30" r="3" fill="#2A2438" />
+                  <line x1="24" y1="41" x2="40" y2="41" stroke="#2A2438" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+                <span class="mood-num">3</span>
+                <span class="mood-name">Норм</span>
+              </button>
+
+              <button type="button" class="mood-btn mood-4" data-mood="4" aria-pressed="false">
+                <svg viewBox="0 0 64 64" class="mood-face" aria-hidden="true">
+                  <path d="M32 7 C47 7 57 18 56 34 C55 48 45 57 32 57 C19 57 9 48 8 34 C7 18 17 7 32 7 Z" fill="#9CE5C9" />
+                  <circle cx="24" cy="29" r="3" fill="#2A2438" />
+                  <circle cx="40" cy="29" r="3" fill="#2A2438" />
+                  <path d="M24 39 Q32 45 40 39" fill="none" stroke="#2A2438" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+                <span class="mood-num">4</span>
+                <span class="mood-name">Хорошо</span>
+              </button>
+
+              <button type="button" class="mood-btn mood-5" data-mood="5" aria-pressed="false">
+                <svg viewBox="0 0 64 64" class="mood-face" aria-hidden="true">
+                  <path d="M32 6 L39 14 L50 12 L52 23 L60 30 L54 40 L57 50 L46 53 L40 60 L32 55 L24 60 L18 53 L7 50 L10 40 L4 30 L12 23 L14 12 L25 14 Z" fill="#C6A8FF" />
+                  <path d="M20 29 Q24 25 28 29 M36 29 Q40 25 44 29" fill="none" stroke="#2A2438" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M22 38 Q32 48 42 38" fill="none" stroke="#2A2438" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+                <span class="mood-num">5</span>
+                <span class="mood-name">Супер</span>
+              </button>
+            </div>
+            <p class="error-text" id="moodError" hidden>Выбери настроение по шкале от 1 до 5.</p>
+          </div>
+
+          <div class="field-group">
+            <div class="label-row">
+              <label for="commentInput">Комментарий</label>
+              <span class="char-counter" id="charCounter">0 / 200</span>
+            </div>
+            <textarea
+              id="commentInput"
+              name="comment"
+              rows="3"
+              placeholder="Коротко напиши, как прошёл день (необязательно)..."
+            ></textarea>
+            <p class="error-text" id="commentError" hidden>
+              Комментарий не должен превышать 200 символов.
+            </p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="primary-btn" id="saveBtn">Сохранить запись</button>
+            <button type="button" class="secondary-btn" id="cancelEditBtn" hidden>Отмена</button>
+          </div>
+
+          <p class="status-msg" id="saveStatus" hidden>Запись сохранена!</p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

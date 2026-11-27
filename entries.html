@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дневник настроения — Записи и фильтр</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="entries">
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <span class="badge">Трекер эмоций</span>
+        <h1>Записи за месяц</h1>
+      </div>
+
+      <nav class="page-nav" aria-label="Навигация по разделам">
+        <a href="index.html" class="nav-link">Запись дня</a>
+        <a href="calendar.html" class="nav-link">Календарь и итоги</a>
+        <a href="entries.html" class="nav-link active">Записи и фильтр</a>
+      </nav>
+    </header>
+
+    <main class="single-column">
+      <div class="month-bar">
+        <span class="month-bar-label">Выбранный месяц:</span>
+        <div class="month-switcher" aria-label="Выбор месяца">
+          <button type="button" class="icon-btn" id="prevMonthBtn" title="Предыдущий месяц">‹</button>
+          <span class="current-month" id="currentMonthLabel">Ноябрь 2026</span>
+          <button type="button" class="icon-btn" id="nextMonthBtn" title="Следующий месяц">›</button>
+        </div>
+      </div>
+
+      <section class="card entries-card">
+        <div class="card-header entries-header">
+          <h2>Список записей</h2>
+          <div class="filter-bar" id="filterBar" role="group" aria-label="Фильтр по настроению">
+            <button type="button" class="filter-chip active" data-filter="all">Все</button>
+            <button type="button" class="filter-chip" data-filter="1-2">1–2</button>
+            <button type="button" class="filter-chip" data-filter="3">3</button>
+            <button type="button" class="filter-chip" data-filter="4-5">4–5</button>
+          </div>
+        </div>
+
+        <div class="entries-list" id="entriesList"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
